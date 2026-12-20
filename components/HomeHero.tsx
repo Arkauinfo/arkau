@@ -2,6 +2,7 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import Signup from "./Signup";
+import SiteHeader from "./SiteHeader";
 import s from "./site.module.css";
 
 export default function HomeHero() {
@@ -26,12 +27,16 @@ export default function HomeHero() {
 
   return (
     <section ref={ref} className={s.hero}>
+      <SiteHeader minimal />
       <div className={s.grid} />
       <div className={s.gridLive} />
       <div className={s.photo}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/images/background-photo.jpg" alt="" />
       </div>
+      <p className={`${s.micro} ${s.m1}`}>Drop list: first access to new releases</p>
+      <p className={`${s.micro} ${s.m2}`}>Fig. 01: everyday goods, designed to last</p>
+      <p className={`${s.micro} ${s.m3}`}>© 2026 Arkau</p>
       <Link href="/shop" className={`${s.word} ${s.wordShop}`}>SHOP</Link>
       <div className={s.heroText}>
         <h1 className={s.big}>Join the<br />drop list</h1>
