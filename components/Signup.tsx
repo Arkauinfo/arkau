@@ -7,7 +7,7 @@ export default function Signup({ source, large = false, label = "Get early acces
   const [email, setEmail] = useState("");
   const [st, setSt] = useState<"idle" | "busy" | "ok" | "err">("idle");
 
-  async function go(e: React.FormEvent) {
+  async function go(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     // Honeypot: real people never fill this hidden field.
     if (new FormData(e.currentTarget).get("company")) { setSt("ok"); return; }
