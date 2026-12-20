@@ -9,7 +9,7 @@ export default function Shop() {
     <main className={s.page}>
       <SiteHeader />
       <div className={s.wrap}>
-        <h1 className={s.title}>Shop</h1>
+        <h1 className={s.sr}>Shop</h1>
         <ShopGrid />
       </div>
     </main>

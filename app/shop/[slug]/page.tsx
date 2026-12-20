@@ -20,7 +20,7 @@ export default async function Product({ params }: { params: Promise<{ slug: stri
       <SiteHeader />
       <div className={s.wrap}>
         <h1 className={s.title}>{p.name}</h1>
-        <p className={s.status}>{p.status === "sold-out" ? "Sold out" : p.status === "coming-soon" ? "Coming soon" : p.price}</p>
+        <p className={s.status}>{p.price ?? "$$"}{p.status !== "available" && <span className={s.dim}>{p.status === "sold-out" ? "Sold out" : "Coming soon"}</span>}</p>
         <div className={s.pdp}>
           <div className={s.stack}>
             {shots.map((src, i) => (
