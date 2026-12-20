@@ -1,19 +1,24 @@
-// Set NEXT_PUBLIC_SIGNUP_ENDPOINT to the same Google Apps Script URL the old homepage used.
-// (.env.local for dev; a build variable in Cloudflare for production.)
-const ENDPOINT = process.env.NEXT_PUBLIC_SIGNUP_ENDPOINT ?? "";
+// Same setup as the original EmailSignup: a Google Apps Script web app that appends rows to a Sheet.
+// The URL comes from NEXT_PUBLIC_SUBSCRIBE_URL (.env.local locally, build variable in Cloudflare).
+const SUBSCRIBE_URL = process.env.NEXT_PUBLIC_SUBSCRIBE_URL;
 
+// no-cors: the browser can't read Google's reply, so true means the request was sent.
+// Check the sheet to confirm rows are arriving.
 export async function submitSignup(email: string, source: string): Promise<boolean> {
-  if (!ENDPOINT || !/^\S+@\S+\.\S+$/.test(email)) return false;
+  if (!SUBSCRIBE_URL) {
+    console.error("NEXT_PUBLIC_SUBSCRIBE_URL is not set.");
+    return false;
+  }
+  if (!/^\S+@\S+\.\S+$/.test(email)) return false;
   try {
-    // email goes in both the query string and a JSON body so either style of Apps Script reads it
-    const res = await fetch(
-      `${ENDPOINT}?email=${encodeURIComponent(email)}&source=${encodeURIComponent(source)}`,
-      { method: "POST", body: JSON.stringify({ email, source }) }
-    );
-    if (!res.ok) return false;
-    const j = await res.json().catch(() => null);
-    return !(j && (j.ok === false || j.success === false || j.status === "error" || j.result === "error"));
-  } catch {
+    await fetch(SUBSCRIBE_URL, {
+      method: "POST",
+      mode: "no-cors",
+      body: new URLSearchParams({ email, source }),
+    });
+    return true;
+  } catch (e) {
+    console.error("signup: request failed", e);
     return false;
   }
 }
