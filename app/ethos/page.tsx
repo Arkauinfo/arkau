@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Footer from "../../components/Footer";
 import SiteHeader from "../../components/SiteHeader";
 import s from "../../components/site.module.css";
 
@@ -17,6 +18,7 @@ export default function Ethos() {
         <p>Nature and technology work together here. Nothing is disposable, and nothing is louder than it needs to be.</p>
         <Link href="/shop" className={`${s.word} ${s.inline}`}>SEE WHAT WE'VE MADE</Link>
       </article>
+      <Footer />
     </main>
   );
 }

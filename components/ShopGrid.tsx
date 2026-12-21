@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
+import AddButton from "./AddButton";
 import { CATEGORIES, products, type Category } from "../lib/products";
 import s from "./site.module.css";
 
@@ -31,14 +32,21 @@ export default function ShopGrid() {
 
       <div className={s.cards} style={{ ["--cols" as string]: cols }}>
         {list.map((p, i) => (
-          <Link key={p.slug} href={`/shop/${p.slug}`} className={`${s.card} ${cols === 4 && i === 0 && cat === "all" ? s.feature : ""}`}>
-            <div className={s.ph} style={{ background: p.tint }}>
-              {p.images[0] && /* eslint-disable-next-line @next/next/no-img-element */ <img src={p.images[0]} alt={p.name} />}
-              {p.status !== "available" && <span className={s.tag}>{label[p.status]}</span>}
+          <div key={p.slug} className={`${s.card} ${cols === 4 && i === 0 && cat === "all" ? s.feature : ""}`}>
+            <Link href={`/shop/${p.slug}`} className={s.plink}>
+              <div className={s.ph} style={{ background: p.tint }}>
+                {p.images[0] && /* eslint-disable-next-line @next/next/no-img-element */ <img src={p.images[0]} alt={p.name} />}
+                {p.status !== "available" && <span className={s.tag}>{label[p.status]}</span>}
+              </div>
+            </Link>
+            <div className={s.cfoot}>
+              <Link href={`/shop/${p.slug}`} className={s.ctext}>
+                <p className={s.cname}>{p.name}</p>
+                <p className={s.cprice}>{p.price ?? "$$"}</p>
+              </Link>
+              <AddButton product={p} compact />
             </div>
-            <p className={s.cname}>{p.name}</p>
-            <p className={s.cprice}>{p.price ?? "$$"}</p>
-          </Link>
+          </div>
         ))}
       </div>
 

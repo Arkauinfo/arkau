@@ -6,6 +6,8 @@ export type Product = {
   slug: string; name: string; category: Category; status: Status;
   price?: string; tint: string; images: string[]; blurb: string;
   specs?: Partial<Record<"Materials" | "Dimensions" | "Care" | "Shipping", string>>;
+  variantId?: string; // Shopify variant id (gid://shopify/ProductVariant/...) once connected
+  macro?: string; // macro/material photo path
 };
 
 export const CATEGORIES: Category[] = ["scent", "cloth", "light", "furniture", "home"];

@@ -1,6 +1,9 @@
 import { notFound } from "next/navigation";
 import SiteHeader from "../../../components/SiteHeader";
 import Signup from "../../../components/Signup";
+import AddButton from "../../../components/AddButton";
+import Recommended from "../../../components/Recommended";
+import Footer from "../../../components/Footer";
 import { bySlug, products } from "../../../lib/products";
 import s from "../../../components/site.module.css";
 
@@ -34,19 +37,30 @@ export default async function Product({ params }: { params: Promise<{ slug: stri
             <p>{p.blurb}</p>
             {p.status === "sold-out" && (<><p className={s.note}>This one has sold out. Get an email if it comes back.</p><Signup source={`restock-${p.slug}`} label="Notify me" /></>)}
             {p.status === "coming-soon" && <Signup source={`launch-${p.slug}`} label="Notify me" />}
-            {SPECS.map((k) => (
-              <details key={k} className={s.acc}>
-                <summary>{k}</summary>
-                <p>{p.specs?.[k] ?? "Details coming soon."}</p>
-              </details>
-            ))}
+            <div className={s.facts}>
+              {SPECS.map((k) => (
+                <section key={k} className={s.fact}>
+                  <h3>{k}</h3>
+                  <p>{p.specs?.[k] ?? "Details coming soon."}</p>
+                  {k === "Materials" && (
+                    <div className={s.macro} style={{ background: p.tint }}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      {p.macro ? <img src={p.macro} alt={`${p.name}, material detail`} /> : <span>Macro photo</span>}
+                    </div>
+                  )}
+                </section>
+              ))}
+            </div>
+            <div className={s.addRow}><AddButton product={p} /></div>
           </aside>
         </div>
         <section className={s.process}>
           <h2>How it's made</h2>
           <p>Process photos and video go here.</p>
         </section>
+        <Recommended current={p.slug} />
       </div>
+      <Footer />
     </main>
   );
 }
