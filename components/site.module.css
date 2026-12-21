@@ -38,7 +38,7 @@
 .filters button.on{background:var(--ink);color:var(--paper)}
 .cards{display:grid;grid-template-columns:repeat(var(--cols,4),1fr);gap:24px}
 .card{display:flex;flex-direction:column;color:inherit;text-decoration:none}
-.ph{position:relative;aspect-ratio:2/3;border-radius:14px;overflow:hidden}
+.ph{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden}
 .ph img,.shot img{width:100%;height:100%;object-fit:cover;display:block}
 .feature{grid-column:span 2;grid-row:span 2}.feature .ph{flex:1;aspect-ratio:auto}
 .tag{position:absolute;left:12px;top:12px;background:var(--paper);color:var(--ink);border-radius:999px;padding:.25em .8em;font-size:14px}
