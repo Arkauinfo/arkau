@@ -1,5 +1,6 @@
 import SiteHeader from "../../components/SiteHeader";
 import Footer from "../../components/Footer";
+import ContactMail from "../../components/ContactMail";
 import s from "../../components/site.module.css";
 
 export const metadata = { title: "Contact — Arkau" };
@@ -16,10 +17,7 @@ export default function Contact() {
       <SiteHeader />
       <section className={s.contact}>
         <p className={s.kicker}>Contact</p>
-        <a className={s.mail} href="mailto:arkau.studio@gmail.com">
-          arkau.studio@gmail.com
-          <svg className={s.arr} viewBox="0 0 10 10" aria-hidden="true"><path d="M1 9L9 1M3 1h6v6" /></svg>
-        </a>
+        <ContactMail />
       </section>
       <Footer />
     </main>

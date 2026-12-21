@@ -98,19 +98,24 @@ export default function HomeHero() {
     document.fonts?.ready.then(update);
     el.addEventListener("pointermove", move);
 
-    // every ~2s, blink a few random pixels off for ~200ms
+    // pixels blink off one at a time, at random moments, for ~150-260ms (some double-blink)
     let timer = 0;
+    const blink = (node: HTMLElement) => {
+      node.style.opacity = "0";
+      window.setTimeout(() => {
+        node.style.opacity = "";
+        if (Math.random() < 0.3) {
+          window.setTimeout(() => {
+            node.style.opacity = "0";
+            window.setTimeout(() => { node.style.opacity = ""; }, 90);
+          }, 90);
+        }
+      }, 150 + Math.random() * 110);
+    };
     const tick = () => {
       const nodes = el.querySelectorAll<HTMLElement>("[data-px]");
-      if (nodes.length) {
-        const n = 1 + Math.floor(Math.random() * 3);
-        for (let k = 0; k < n; k++) {
-          const node = nodes[Math.floor(Math.random() * nodes.length)];
-          node.style.opacity = "0";
-          window.setTimeout(() => { node.style.opacity = ""; }, 160 + Math.random() * 100);
-        }
-      }
-      timer = window.setTimeout(tick, 1400 + Math.random() * 1400);
+      if (nodes.length) blink(nodes[Math.floor(Math.random() * nodes.length)]);
+      timer = window.setTimeout(tick, 300 + Math.random() * 700);
     };
     if (!calm) timer = window.setTimeout(tick, 1500);
 
@@ -138,7 +143,6 @@ export default function HomeHero() {
       </div>
       {cells.filter((c) => c.o).map(px)}
       <p className={`${s.micro} ${s.m2}`} data-avoid>Fig. 01: everyday goods, designed to last</p>
-      <p className={`${s.micro} ${s.m3}`} data-avoid>© 2026 Arkau</p>
       <Link href="/shop" className={`${s.word} ${s.wordShop}`} data-avoid>SHOP<Arrow /></Link>
       <div className={s.heroText} data-avoid>
         <h1 className={s.big}>Join the<br />drop list</h1>
