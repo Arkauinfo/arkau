@@ -11,7 +11,8 @@ const name = (c: Category | "all") => (c === "all" ? "All" : c[0].toUpperCase() 
 
 export default function ShopGrid() {
   const [cat, setCat] = useState<Category | "all">("all");
-  const [cols, setCols] = useState<2 | 4>(4);
+  const [cols, setCols] = useState<2 | 4>(4); // desktop columns
+  const [mcols, setMcols] = useState<1 | 2>(2); // mobile columns
   const [open, setOpen] = useState(false);
   const list = products.filter((p) => cat === "all" || p.category === cat);
   const all = ["all", ...CATEGORIES] as const;
@@ -31,7 +32,7 @@ export default function ShopGrid() {
         </div>
       </div>
 
-      <div className={`${s.cards} ${tech.variable}`} style={{ ["--cols" as string]: cols }}>
+      <div className={`${s.cards} ${tech.variable}`} style={{ ["--cols" as string]: cols, ["--mcols" as string]: mcols }}>
         {list.map((p, i) => (
           <div key={p.slug} className={`${s.card} ${cols === 4 && i === 0 && cat === "all" ? s.feature : ""}`}>
             <Link href={`/shop/${p.slug}`} className={s.plink}>
@@ -42,8 +43,11 @@ export default function ShopGrid() {
             </Link>
             <div className={s.cfoot}>
               <Link href={`/shop/${p.slug}`} className={s.ctext}>
-                <p className={s.cname}>{p.name}</p>
-                <p className={s.cprice}>{p.price ?? "$$"}</p>
+                <p className={s.cmicro}>{p.micro ?? p.category}</p>
+                <div className={s.crow}>
+                  <p className={s.cname}>{p.name}</p>
+                  <p className={s.cprice}>{p.price ?? "$$"}</p>
+                </div>
               </Link>
               <AddButton product={p} compact />
             </div>
@@ -56,10 +60,14 @@ export default function ShopGrid() {
         <button className={s.fbtn} onClick={() => setOpen(!open)} aria-expanded={open}>
           {open ? "Close" : cat === "all" ? "Filter" : `Filter: ${cat}`}
         </button>
-        <div className={s.fopts} role="group" aria-label="Filter by category" inert={!open}>
+        <div className={s.fopts} role="group" aria-label="Filter and layout" inert={!open}>
+          <p className={s.fhead}>Category</p>
           {all.map((c) => (
             <button key={c} className={cat === c ? s.on : ""} onClick={() => { setCat(c); setOpen(false); }}>{name(c)}</button>
           ))}
+          <p className={s.fhead}>Layout</p>
+          <button className={mcols === 2 ? s.on : ""} onClick={() => { setMcols(2); setOpen(false); }}>Double wide</button>
+          <button className={mcols === 1 ? s.on : ""} onClick={() => { setMcols(1); setOpen(false); }}>Single wide</button>
         </div>
       </div>
     </>

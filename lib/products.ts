@@ -6,6 +6,7 @@ export type Product = {
   slug: string; name: string; category: Category; status: Status;
   price?: string; tint: string; images: string[]; blurb: string;
   specs?: Partial<Record<"Materials" | "Dimensions" | "Care" | "Shipping", string>>;
+  micro?: string; // small line above the name on shop cards (defaults to the category)
   variantId?: string; // Shopify variant id (gid://shopify/ProductVariant/...) once connected
   macro?: string; // macro/material photo path
 };
@@ -21,9 +22,9 @@ const photos = (slug: string, n: number) =>
 const base = { status: "sold-out" as Status, blurb: "Add a short description." };
 
 export const products: Product[] = [
-  { ...base, slug: "espresso-cup", name: "Espresso Cup", category: "home", tint: "#C9C3A8", images: photos("espresso-cup", 1) },
-  { ...base, slug: "brutalist-concrete-incense-holder", name: "Brutalist Concrete Incense Holder", category: "home", tint: "#8A7B5E", images: photos("brutalist-concrete-incense-holder", 2) },
-  { ...base, slug: "brutalist-concrete-catch-all", name: "Brutalist Concrete Catch-All", category: "home", tint: "#55684A", images: photos("brutalist-concrete-catch-all", 1) },
+  { ...base, slug: "espresso-cup", name: "Espresso Cup", micro: "ceramic", category: "home", tint: "#C9C3A8", images: photos("espresso-cup", 1) },
+  { ...base, slug: "brutalist-concrete-incense-holder", name: "Incense Holder", micro: "concrete · brutalist", category: "home", tint: "#8A7B5E", images: photos("brutalist-concrete-incense-holder", 2) },
+  { ...base, slug: "brutalist-concrete-catch-all", name: "Catch-All", micro: "concrete · brutalist", category: "home", tint: "#55684A", images: photos("brutalist-concrete-catch-all", 1) },
   { ...base, slug: "shark-ring", name: "Shark Ring", category: "cloth", tint: "#9DB07A", images: photos("shark-ring", 5) },
   { ...base, slug: "tilde-tanktop-ribbed", name: "Tilde Tanktop, Ribbed", category: "cloth", tint: "#6E8F3B", images: photos("tilde-tanktop-ribbed", 0) },
   { ...base, slug: "tilde-tanktop-mesh", name: "Tilde Tanktop, Mesh", category: "cloth", tint: "#2F4A36", images: photos("tilde-tanktop-mesh", 0) },
