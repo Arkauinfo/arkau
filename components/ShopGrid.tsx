@@ -2,6 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import AddButton from "./AddButton";
+import { tech } from "../lib/fonts";
 import { CATEGORIES, products, type Category } from "../lib/products";
 import s from "./site.module.css";
 
@@ -30,7 +31,7 @@ export default function ShopGrid() {
         </div>
       </div>
 
-      <div className={s.cards} style={{ ["--cols" as string]: cols }}>
+      <div className={`${s.cards} ${tech.variable}`} style={{ ["--cols" as string]: cols }}>
         {list.map((p, i) => (
           <div key={p.slug} className={`${s.card} ${cols === 4 && i === 0 && cat === "all" ? s.feature : ""}`}>
             <Link href={`/shop/${p.slug}`} className={s.plink}>

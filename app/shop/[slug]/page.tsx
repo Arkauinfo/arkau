@@ -25,12 +25,16 @@ export default async function Product({ params }: { params: Promise<{ slug: stri
         <div className={s.pdp}>
           <Gallery images={p.images} tint={p.tint} name={p.name} />
           <aside className={s.info}>
-            <h1 className={s.title}>{p.name}</h1>
-            <p className={s.status}>{p.price ?? "$$"}{p.status !== "available" && <span className={s.dim}>{p.status === "sold-out" ? "Sold out" : "Coming soon"}</span>}</p>
-            <div className={s.addRow}><AddButton product={p} /></div>
-            <p>{p.blurb}</p>
+            <div className={s.phead}>
+              <div>
+                <h1 className={s.title}>{p.name}</h1>
+                <p className={s.status}>{p.price ?? "$$"}{p.status !== "available" && <span className={s.dim}>{p.status === "sold-out" ? "Sold out" : "Coming soon"}</span>}</p>
+              </div>
+              <AddButton product={p} />
+            </div>
             {p.status === "sold-out" && (<><p className={s.note}>This one has sold out. Get an email if it comes back.</p><Signup source={`restock-${p.slug}`} label="Notify me" /></>)}
             {p.status === "coming-soon" && <Signup source={`launch-${p.slug}`} label="Notify me" />}
+            <p className={p.status !== "available" ? s.divided : undefined}>{p.blurb}</p>
             <div className={s.facts}>
               {SPECS.map((k) => (
                 <section key={k} className={s.fact}>
