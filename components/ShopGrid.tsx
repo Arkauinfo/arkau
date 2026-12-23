@@ -32,7 +32,7 @@ export default function ShopGrid() {
         </div>
       </div>
 
-      <div className={`${s.cards} ${tech.variable}`} style={{ ["--cols" as string]: cols, ["--mcols" as string]: mcols }}>
+      <div className={`${s.cards} ${tech.variable} ${cols === 4 ? s.four : ""} ${mcols === 2 ? s.double : ""}`} style={{ ["--cols" as string]: cols, ["--mcols" as string]: mcols }}>
         {list.map((p, i) => (
           <div key={p.slug} className={`${s.card} ${cols === 4 && i === 0 && cat === "all" ? s.feature : ""}`}>
             <Link href={`/shop/${p.slug}`} className={s.plink}>
@@ -44,12 +44,12 @@ export default function ShopGrid() {
             <div className={s.cfoot}>
               <Link href={`/shop/${p.slug}`} className={s.ctext}>
                 <p className={s.cmicro}>{p.micro ?? p.category}</p>
-                <div className={s.crow}>
-                  <p className={s.cname}>{p.name}</p>
-                  <p className={s.cprice}>{p.price ?? "$$"}</p>
-                </div>
+                <p className={s.cname}>{p.name}</p>
               </Link>
-              <AddButton product={p} compact />
+              <div className={s.cright}>
+                <Link href={`/shop/${p.slug}`} className={s.cprice}>{p.price ?? "$$"}</Link>
+                <AddButton product={p} compact />
+              </div>
             </div>
           </div>
         ))}
